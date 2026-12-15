@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DSA Visualizer Pro | Ganesh Kumar</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <a href="../index.html" class="back"><i class="fas fa-arrow-left"></i> Back</a>
+        <span class="logo">&lt;DSA_Visualizer/&gt;</span>
+        <span class="hs">Python / JS</span>
+    </header>
+    <main>
+        <h1>🧮 DSA Visualizer <small>PRO</small></h1>
+        <p class="sub">Step-by-step sorting, searching, stack, queue &amp; linked list — with pause, step, sound and a
+            live benchmark.</p>
+        <div class="tabs">
+            <button class="tab on" data-tab="sort">📊 Sorting</button>
+            <button class="tab" data-tab="search">🔍 Searching</button>
+            <button class="tab" data-tab="sq">📚 Stack &amp; Queue</button>
+            <button class="tab" data-tab="ll">🔗 Linked List</button>
+            <button class="tab" data-tab="bench">🏁 Benchmark</button>
+            <button class="tab" data-tab="cx">⏱️ Complexity</button>
+        </div>
+
+        <div id="p-sort" class="panel on">
+            <div class="stats">
+                <div class="st"><b id="cmpV">0</b><span>Comparisons</span></div>
+                <div class="st"><b id="wrV">0</b><span>Swaps / Writes</span></div>
+                <div class="st"><b id="nV">30</b><span>Array Size</span></div>
+                <div class="st"><b id="tV">-</b><span>Time (s)</span></div>
+            </div>
+            <div class="bar">
+                <select id="algo" title="Algorithm">
+                    <option value="bubble">Bubble Sort</option>
+                    <option value="selection">Selection Sort</option>
+                    <option value="insertion">Insertion Sort</option>
+                    <option value="merge">Merge Sort</option>
+                    <option value="quick">Quick Sort</option>
+                    <option value="heap">Heap Sort</option>
+                </select>
+                <select id="preset" title="Array type">
+                    <option value="random">Random</option>
+                    <option value="nearly">Nearly sorted</option>
+                    <option value="reverse">Reversed</option>
+                    <option value="few">Few unique</option>
+                </select>
+                <label>Size <input type="range" id="size" min="10" max="80" value="30" /></label>
+                <label>Speed <input type="range" id="speed" min="1" max="10" value="5" /></label>
+                <label class="chk"><input type="checkbox" id="sound" /> 🔊 Sound</label>
+            </div>
+            <div class="bar">
+                <button class="btn run" id="btnSort"><i class="fas fa-play"></i> Sort</button>
+                <button class="btn" id="btnPause" disabled><i class="fas fa-pause"></i> Pause</button>
+                <button class="btn" id="btnStep"><i class="fas fa-step-forward"></i> Step</button>
+                <button class="btn danger" id="btnStop" disabled><i class="fas fa-stop"></i> Stop</button>
+                <button class="btn" id="btnNew"><i class="fas fa-random"></i> New Array</button>
+                <input id="custom" class="inp" placeholder="Custom: 5, 3, 9, 1, 7" style="width:180px" /><button
+                    class="btn" id="useCustom">Use</button>
+            </div>
+            <div class="cv"><canvas id="cv" height="280"></canvas></div>
+            <div class="legend"><span><i class="lg u"></i>Unsorted</span><span><i
+                        class="lg c"></i>Comparing</span><span><i class="lg p"></i>Pivot</span><span><i
+                        class="lg s"></i>Sorted</span><span id="sMsg" class="mono"></span></div>
+            <div class="chips" id="algoInfo"></div>
+            <div class="code">
+                <pre id="sortCode"></pre>
+            </div>
+        </div>
+
+        <div id="p-search" class="panel">
+            <div class="bar">
+                <select id="sAlgo" title="Search">
+                    <option value="linear">Linear Search</option>
+                    <option value="binary">Binary Search</option>
+                    <option value="jump">Jump Search</option>
+                </select>
+                <input id="sTarget" type="number" class="inp" placeholder="Target" style="width:100px" />
+                <button class="btn run" id="sGo"><i class="fas fa-search"></i> Search</button>
+                <button class="btn" id="sRand">Random target</button>
+                <button class="btn" id="sNew"><i class="fas fa-random"></i> New Array</button>
+                <select id="sn" title="Size">
+                    <option>12</option>
+                    <option selected>16</option>
+                    <option>24</option>
+                </select>
+                <label>Speed <input type="range" id="sSpeed" min="1" max="10" value="5" /></label>
+                <label class="chk"><input type="checkbox" id="sSorted" checked /> Sorted array</label>
+            </div>
+            <div class="ds nodes" id="sVis"></div>
+            <div class="msg mono" id="sMsg2"></div>
+            <div class="code">
+                <pre id="sCode"></pre>
+            </div>
+        </div>
+
+        <div id="p-sq" class="panel">
+            <div class="two">
+                <div>
+                    <h3>📚 Stack (LIFO)</h3>
+                    <div class="bar"><input id="stIn" type="number" class="inp" placeholder="Value"
+                            style="width:90px" />
+                        <button class="btn run" id="stPush">Push</button><button class="btn"
+                            id="stPop">Pop</button><button class="btn" id="stPeek">Peek</button><button
+                            class="btn danger" id="stClr">Clear</button>
+                        <label>Cap <select id="stCap" title="Capacity">
+                                <option>5</option>
+                                <option selected>8</option>
+                                <option>12</option>
+                            </select></label>
+                    </div>
+                    <div id="stVis" class="stackv"></div>
+                    <div class="msg mono" id="stMsg"></div>
+                    <div class="bar" style="margin-top:1rem"><input id="brIn" class="inp" value="{[()]}("
+                            style="width:150px" title="Brackets" /><button class="btn" id="brGo">Check brackets</button>
+                    </div>
+                    <small class="note">Classic stack use-case: balanced-bracket checker, animated on the stack
+                        above.</small>
+                </div>
+                <div>
+                    <h3>🎡 Queue (FIFO)</h3>
+                    <div class="bar"><input id="qIn" type="number" class="inp" placeholder="Value" style="width:90px" />
+                        <button class="btn run" id="qAdd">Enqueue</button><button class="btn"
+                            id="qDel">Dequeue</button><button class="btn" id="qPeek">Peek</button><button
+                            class="btn danger" id="qClr">Clear</button>
+                    </div>
+                    <div id="qVis" class="queuev"></div>
+                    <div class="msg mono" id="qMsg"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="p-ll" class="panel">
+            <h3>🔗 Singly Linked List</h3>
+            <div class="bar">
+                <input id="llIn" type="number" class="inp" placeholder="Value" style="width:90px" />
+                <input id="llIdx" type="number" class="inp" placeholder="Index" style="width:80px" />
+                <button class="btn run" id="llHead">Insert Head</button><button class="btn run" id="llTail">Insert
+                    Tail</button><button class="btn" id="llAt">Insert at Index</button>
+                <button class="btn" id="llDel">Delete Value</button><button class="btn"
+                    id="llFind">Search</button><button class="btn" id="llRev">Reverse</button><button class="btn danger"
+                    id="llClr">Clear</button>
+            </div>
+            <div class="ds nodes" id="llVis"></div>
+            <div class="msg mono" id="llMsg"></div>
+        </div>
+
+        <div id="p-bench" class="panel">
+            <h3>🏁 Algorithm Benchmark</h3>
+            <p class="sub">Runs all 6 sorts on the same data instantly (no animation) and compares real work done.</p>
+            <div class="bar">
+                <select id="bn" title="Size">
+                    <option>100</option>
+                    <option selected>500</option>
+                    <option>1000</option>
+                    <option>2000</option>
+                </select>
+                <select id="bk" title="Data">
+                    <option value="random">Random data</option>
+                    <option value="sorted">Already sorted</option>
+                    <option value="reverse">Reversed</option>
+                </select>
+                <button class="btn run" id="bBtn"><i class="fas fa-flag-checkered"></i> Run Benchmark</button><span
+                    class="mono" id="bMsg"></span>
+            </div>
+            <div id="bOut"></div>
+        </div>
+
+        <div id="p-cx" class="panel">
+            <h3>⏱️ Complexity Reference</h3>
+            <table class="cxt">
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Best</th>
+                        <th>Average</th>
+                        <th>Worst</th>
+                        <th>Space</th>
+                        <th>Stable</th>
+                    </tr>
+                </thead>
+                <tbody id="cxBody"></tbody>
+            </table>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
