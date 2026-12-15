@@ -2,7 +2,7 @@
 
 An interactive, zero-dependency Data Structures & Algorithms visualizer built with vanilla HTML, CSS, and JavaScript.
 
-**Live Demo (GitHub Pages):** https://synapbyte-gk.github.io/dsa-visualizer/
+**Live Demo (GitHub Pages):**[ https://synapbyte-gk.github.io/dsa-visualizer/](https://clinquant-salamander-48cf58.netlify.app/)
 
 ## Features
 
